@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free AI Stack — Hasso's picks</title>
+  <meta name="description" content="Lesser-known free AI tools, each with the honest catch. Checked December 2026.">
+  <meta name="theme-color" content="#0f0f0d">
+  <meta property="og:title" content="Free AI Stack — Hasso's picks">
+  <meta property="og:description" content="Lesser-known free AI tools, each with the honest catch. Checked December 2026.">
+  <meta property="og:type" content="website">
+  <style>
+    :root {
+      --bg: #0f0f0d;
+      --row: #151512;
+      --line: #2a2924;
+      --text: #f1efe7;
+      --muted: #8d8a7e;
+      --lime: #cfff3a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 0 22px; }
+
+    /* top bar */
+    .top {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 22px 0; border-bottom: 1px solid var(--line);
+      font-size: 0.8rem; color: var(--muted); letter-spacing: 0.04em;
+    }
+    .top b { color: var(--text); font-weight: 600; }
+    .top .dot { display: inline-block; width: 8px; height: 8px; background: var(--lime); border-radius: 50%; margin-right: 8px; }
+    .top a { color: var(--muted); text-decoration: none; }
+    .top a:hover { color: var(--lime); }
+
+    /* hero */
+    .hero { padding: 64px 0 36px; }
+    .kicker { color: var(--lime); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 18px; }
+    h1 {
+      font-size: clamp(2.6rem, 10vw, 5.4rem); line-height: 0.98; letter-spacing: -0.04em; font-weight: 800;
+    }
+    h1 em { font-style: normal; color: var(--lime); }
+    .lede { margin-top: 22px; max-width: 560px; color: #c9c6b9; font-size: 1.1rem; }
+    .lede b { color: var(--text); font-weight: 600; }
+
+    /* filters */
+    .filters {
+      position: sticky; top: 0; z-index: 5; background: rgba(15, 15, 13, 0.92);
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    }
+    .filters .wrap { display: flex; align-items: center; gap: 8px; overflow-x: auto; padding-top: 12px; padding-bottom: 12px; scrollbar-width: none; }
+    .filters .wrap::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: 0 0 auto; cursor: pointer; font: inherit; font-size: 0.82rem; color: var(--muted);
+      background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px;
+      transition: color 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+    .chip:hover { color: var(--text); border-color: #4a483f; }
+    .chip[aria-pressed="true"] { color: #0f0f0d; background: var(--lime); border-color: var(--lime); font-weight: 700; }
+    .count { margin-left: auto; flex: 0 0 auto; font-size: 0.8rem; color: var(--muted); padding-left: 12px; }
+
+    /* list */
+    .list { list-style: none; }
+    .tool {
+      display: grid; grid-template-columns: 56px 1fr auto; gap: 8px 18px; align-items: start;
+      padding: 28px 16px 28px 0; border-bottom: 1px solid var(--line);
+      border-left: 3px solid transparent; padding-left: 14px;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .tool:hover { background: var(--row); border-left-color: var(--lime); }
+    .tool[hidden] { display: none; }
+    .idx { color: var(--lime); font-size: 0.85rem; padding-top: 7px; }
+    .name { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; }
+    .tag { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 2px 7px; }
+    .desc { color: #cfccbf; }
+    .catch { margin-top: 10px; color: var(--muted); font-size: 0.92rem; }
+    .catch::before { content: "Catch → "; color: var(--lime); font-weight: 700; }
+    .visit {
+      align-self: center; white-space: nowrap; text-decoration: none; font-weight: 700; font-size: 0.95rem;
+      color: var(--text); border: 1px solid var(--text); border-radius: 8px; padding: 10px 16px;
+      transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+    }
+    .visit:hover, .visit:focus-visible { background: var(--lime); color: #0f0f0d; border-color: var(--lime); outline: none; }
+    .empty { display: none; padding: 40px 0; color: var(--muted); }
+
+    /* footer */
+    .note { margin-top: 40px; padding: 18px 20px; border: 1px dashed #3a382f; border-radius: 10px; color: var(--muted); font-size: 0.92rem; }
+    .note b { color: var(--text); }
+    footer { padding: 56px 0 64px; }
+    footer h2 { font-size: clamp(1.6rem, 5vw, 2.3rem); letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 10px; }
+    footer p { color: var(--muted); max-width: 480px; margin-bottom: 20px; }
+    .tg {
+      display: inline-block; text-decoration: none; font-weight: 700; color: #0f0f0d; background: var(--lime);
+      padding: 13px 22px; border-radius: 8px; transition: transform 0.12s ease;
+    }
+    .tg:hover { transform: translateY(-2px); }
+    .tg:focus-visible, .chip:focus-visible, .top a:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+    .credit { margin-top: 36px; font-size: 0.78rem; color: #5f5d53; }
+    .credit a { color: inherit; }
+
+    @media (max-width: 620px) {
+      .hero { padding: 44px 0 28px; }
+      .tool { grid-template-columns: 1fr; gap: 6px; padding-left: 14px; }
+      .idx { padding-top: 0; }
+      .visit { align-self: start; margin-top: 12px; }
+      .count { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .tool, .chip, .visit, .tg { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top mono">
+      <span><span class="dot"></span><b>BuildWithHasso</b></span>
+      <a href="../">← Home</a>
+    </div>
+
+    <header class="hero">
+      <div class="kicker mono">Checked December 2026</div>
+      <h1>Free AI <em>stack.</em></h1>
+      <p class="lede">The tools you don't see in every list. <b>All free to start</b>, and every one comes with the honest catch, so nothing surprises you later.</p>
+    </header>
+  </div>
+
+  <div class="filters">
+    <div class="wrap" role="group" aria-label="Filter tools">
+      <button class="chip mono" type="button" data-f="all" aria-pressed="true">All</button>
+      <button class="chip mono" type="button" data-f="image" aria-pressed="false">Image</button>
+      <button class="chip mono" type="button" data-f="video" aria-pressed="false">Video</button>
+      <button class="chip mono" type="button" data-f="music" aria-pressed="false">Music</button>
+      <button class="chip mono" type="button" data-f="voice" aria-pressed="false">Voice</button>
+      <button class="chip mono" type="button" data-f="work" aria-pressed="false">Work</button>
+      <button class="chip mono" type="button" data-f="other" aria-pressed="false">Other</button>
+      <span class="count mono" id="count" aria-live="polite">10 tools</span>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <ol class="list" id="list">
+      <li class="tool" data-cat="image video">
+        <div class="idx mono">01</div>
+        <div>
+          <h2 class="name">Dreamina</h2>
+          <div class="tags"><span class="tag mono">Image</span><span class="tag mono">Video</span></div>
+          <p class="desc">CapCut's AI studio. Make images and short video clips from text, with free credits that refill daily.</p>
+          <p class="catch">Daily credits, resolution and watermark rules change often. Check before a big project.</p>
+        </div>
+        <a class="visit" href="https://dreamina.capcut.com" target="_blank" rel="noopener noreferrer">Visit ↗</a>
+      </li>
+
+      <li class="tool" data-cat="video">
+        <div class="idx mono">02</div>
+        <div>
+          <h2 class="name">PixVerse</h2>
+          <div class="tags"><span class="tag mono">Video</span></div>
+          <p class="desc">Turn a prompt or a photo into a short AI video. The free plan gives you daily credits.</p>
+          <p class="catch">Free plan has resolution and watermark limits.</p>
+        </div>
+        <a class="visit" href="https://pixverse.ai" target="_blank" rel="noopener noreferrer">Visit ↗</a>
+      </li>
+
+      <li class="tool" data-cat="image">
+        <div class="idx mono">03</div>
+        <div>
+          <h2 class="name">Leonardo.Ai</h2>
+          <div class="tags"><span class="tag mono">Image</span></div>
+          <p class="desc">Detailed AI images and art with a daily free token allowance. Good for characters, concept art and game-style looks.</p>
+          <p class="catch">Free creations are public, and quality settings are basic.</p>
+        </div>
+        <a class="visit" href="https://leonardo.ai" target="_blank" rel="noopener noreferrer">Visit ↗</a>
+      </li>
+
+      <li class="tool" data-cat="music">
+        <div class="idx mono">04</div>
+        <div>
+          <h2 class="name">Suno</h2>
+          <div class="tags"><span class="tag mono">Music</span></div>
+          <p class="desc">Write a prompt, get a full song with vocals. Free users get daily credits to keep experimenting.</p>
+          <p class="catch">Downloads are limited on free, and free songs have no commercial rights.</p>
+        </div>
+        <a class="visit" href="https://suno.com" target="_blank" rel="noopener noreferrer">Visit ↗</a>
+      </li>
+
+      <li class="tool" data-cat="voice">
+        <div class="idx mono">05</div>
+        <div>
+          <h2 class="name">TTSMaker</h2>
+          <div class="tags"><span class="tag mono">Voice</span></div>
+          <p class="desc">Paste text, pick a voice and language, download the audio. Works in the browser with no account needed.</p>
+          <p class="catch">Free limit is 20,000 characters a week, though some voices are unlimited. Expect a captcha.</p>
+        </div>
+        <a class="visit" href="https://ttsmaker.com" target="_blank" rel="noopener noreferrer">Visit ↗</a>
+      </li>
+
+      <li class="tool" data-cat="image">
+        <div class="idx mono">06</div>
+        <div>
+          <h2 class="name">Upscale.media</h2>
+          <div class="tags"><span class="tag mono">Image</span></div>
+          <p class="desc">Make a blurry or small photo bigger and sharper. No signup and no watermark on the output.</p>
+          <p class="catch">Size of the image you can upload is capped, and the cap drops as you increase the scale.</p>
+        </div>
+        <a class="visit" href="https://www.upscale.media" target="_blank" rel="noopener noreferrer">Visit ↗</a>
+      </li>
+
+      <li class="tool" data-cat="work">
+        <div class="idx mono">07</div>
+        <div>
+          <h2 class="name">Gamma</h2>
+          <div class="tags"><span class="tag mono">Work</span></div>
+          <p class="desc">Describe a topic and get a full slide deck or web page. Handy for class presentations and pitches.</p>
+          <p class="catch">Starter credits, not a monthly refill. Free exports carry a watermark and decks are short.</p>
+        </div>
+        <a class="visit" href="https://gamma.app" target="_blank" rel="noopener noreferrer">Visit ↗</a>
+      </li>
+
+      <li class="tool" data-cat="work">
+        <div class="idx mono">08</div>
+        <div>
+          <h2 class="name">Goblin.tools</h2>
+          <div class="tags"><span class="tag mono">Work</span></div>
+          <p class="desc">Type a big scary task and it breaks it into small steps. A slider sets how detailed the steps are. Nine small tools, all free in the browser.</p>
+          <p class="catch">The website is free. The phone apps are separate and some are paid.</p>
+        </div>
+        <a class="visit" href="https://goblin.tools" target="_blank" rel="noopener noreferrer">Visit ↗</a>
+      </li>
+
+      <li class="tool" data-cat="other">
+        <div class="idx mono">09</div>
+        <div>
+          <h2 class="name">Hugging Face Spaces</h2>
+          <div class="tags"><span class="tag mono">Other</span></div>
+          <p class="desc">Thousands of AI demos you can run in the browser: image, voice, video, text. This is where new models show up first.</p>
+          <p class="catch">Community-made, so quality varies, and popular ones can queue or go to sleep.</p>
+        </div>
+        <a class="visit" href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer">Visit ↗</a>
+      </li>
+
+      <li class="tool" data-cat="work">
+        <div class="idx mono">10</div>
+        <div>
+          <h2 class="name">Fathom</h2>
+          <div class="tags"><span class="tag mono">Work</span></div>
+          <p class="desc">AI notetaker for online meetings and online classes on Zoom, Google Meet and Teams. Records, transcribes and summarizes.</p>
+          <p class="catch">Recording and transcripts are free, but the advanced AI summaries are limited each month.</p>
+        </div>
+        <a class="visit" href="https://fathom.ai" target="_blank" rel="noopener noreferrer">Visit ↗</a>
+      </li>
+    </ol>
+    <p class="empty mono" id="empty">Nothing in this filter yet.</p>
+
+    <p class="note"><b>Heads up:</b> free plans change fast. Limits listed here were checked in December 2026, so always look at the tool's own pricing page before you rely on it.</p>
+  </main>
+
+  <footer class="wrap">
+    <h2>More tools land on Telegram first.</h2>
+    <p>I add new free finds there as I discover them. Join so you don't miss the next one.</p>
+    <!-- Replace the href below if your Telegram link changes -->
+    <a class="tg" href="https://t.me/BuildWithHassoo" target="_blank" rel="noopener noreferrer">Join on Telegram</a>
+    <div class="credit mono">Built by BuildWithHasso · <a href="../image-prompts/">Image Prompts</a> · <a href="../youtube-notes/">YouTube to Notes</a></div>
+  </footer>
+
+  <script>
+    var chips = document.querySelectorAll('.chip');
+    var items = document.querySelectorAll('.tool');
+    var count = document.getElementById('count');
+    var empty = document.getElementById('empty');
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var f = chip.getAttribute('data-f');
+        chips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+        var shown = 0;
+        items.forEach(function (it) {
+          var match = f === 'all' || it.getAttribute('data-cat').split(' ').indexOf(f) !== -1;
+          it.hidden = !match;
+          if (match) shown++;
+        });
+        count.textContent = shown + (shown === 1 ? ' tool' : ' tools');
+        empty.style.display = shown ? 'none' : 'block';
+      });
+    });
+  </script>
+</body>
+</html>
