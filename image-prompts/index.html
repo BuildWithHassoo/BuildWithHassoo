@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free AI Image Prompts</title>
+  <meta name="description" content="Copy these prompts and paste in any free AI image tool.">
+  <meta name="theme-color" content="#0b0d12">
+  <meta property="og:title" content="Free AI Image Prompts">
+  <meta property="og:description" content="Copy these prompts and paste in any free AI image tool.">
+  <meta property="og:type" content="website">
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --card: #12151c;
+      --card-hover: #171b24;
+      --border: #222836;
+      --text: #e8eaf0;
+      --muted: #8b93a7;
+      --accent: #7c9cff;
+      --accent-2: #a78bfa;
+      --ok: #4ade80;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(900px 400px at 50% -100px, rgba(124, 156, 255, 0.12), transparent 70%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    header { text-align: center; padding: 64px 0 28px; }
+    .badge {
+      display: inline-block; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--accent); border: 1px solid var(--border); background: rgba(124, 156, 255, 0.08);
+      padding: 6px 12px; border-radius: 999px; margin-bottom: 20px;
+    }
+    h1 { font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.1; letter-spacing: -0.02em; font-weight: 800; }
+    h1 span {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .intro { color: var(--muted); font-size: clamp(1rem, 2.5vw, 1.15rem); max-width: 540px; margin: 16px auto 0; }
+
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(11, 13, 18, 0.85);
+      -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav .wrap { display: flex; gap: 8px; overflow-x: auto; padding-top: 12px; padding-bottom: 12px; scrollbar-width: none; }
+    nav .wrap::-webkit-scrollbar { display: none; }
+    nav a {
+      flex: 0 0 auto; text-decoration: none; color: var(--muted); font-weight: 600; font-size: 0.9rem;
+      border: 1px solid var(--border); background: var(--card); padding: 8px 16px; border-radius: 999px;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    nav a:hover, nav a:focus-visible { color: var(--text); border-color: var(--accent); outline: none; }
+
+    section { padding-top: 40px; scroll-margin-top: 64px; }
+    section h2 { font-size: 1.5rem; letter-spacing: -0.01em; margin-bottom: 16px; display: flex; align-items: baseline; gap: 10px; }
+    .count { font-size: 0.8rem; font-weight: 500; color: var(--muted); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+    .card {
+      display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 18px;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: #323a50; background: var(--card-hover); }
+    .num { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: 0.1em; margin-bottom: 10px; }
+    .prompt { color: #cfd4e2; font-size: 0.93rem; flex: 1; margin-bottom: 16px; }
+    .copy {
+      align-self: flex-start; cursor: pointer; font: inherit; font-weight: 600; font-size: 0.9rem;
+      color: #0b0d12; background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border: 0; padding: 9px 18px; border-radius: 10px; transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .copy:hover { opacity: 0.9; }
+    .copy:active { transform: scale(0.97); }
+    .copy.done { background: var(--ok); }
+    .copy:focus-visible, .tg:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    .tip {
+      margin-top: 48px; padding: 16px 18px; border: 1px dashed var(--border); border-radius: 14px;
+      color: var(--muted); font-size: 0.92rem; text-align: center;
+    }
+    footer { border-top: 1px solid var(--border); text-align: center; padding: 36px 0 48px; margin-top: 48px; }
+    footer p { color: var(--muted); margin-bottom: 14px; }
+    .tg {
+      display: inline-block; text-decoration: none; color: var(--text); font-weight: 600;
+      border: 1px solid var(--border); background: var(--card); padding: 11px 20px; border-radius: 999px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .tg:hover { border-color: var(--accent); background: var(--card-hover); }
+    .credit { margin-top: 28px; font-size: 0.8rem; color: #5c6478; }
+    .credit a { color: inherit; }
+
+    @media (max-width: 520px) {
+      header { padding: 48px 0 24px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .card, .copy, .tg, nav a { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="badge">40 ready prompts</div>
+      <h1>Free AI <span>Image Prompts</span></h1>
+      <p class="intro">Copy these prompts and paste in any free AI image tool</p>
+    </div>
+  </header>
+
+  <nav aria-label="Categories">
+    <div class="wrap">
+        <a href="#realistic">Realistic</a>
+        <a href="#anime">Anime</a>
+        <a href="#product">Product</a>
+        <a href="#portrait">Portrait</a>
+        <a href="#fantasy">Fantasy</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section id="realistic">
+      <h2>Realistic <span class="count">8 prompts</span></h2>
+      <div class="grid">
+        <article class="card">
+          <div class="num">REALISTIC · 01</div>
+          <p class="prompt">Ultra realistic photo of a rainy Tokyo street at night, neon reflections on wet asphalt, a lone person holding a transparent umbrella, 35mm lens, shallow depth of field, cinematic color grading, 8k</p>
+          <button class="copy" type="button">Copy</button>
+        </article>
+        <article class="card">
+          <div class="num">REALISTIC · 02</div>
+          <p class="prompt">Golden hour photograph of a lighthouse on a rocky coast, waves crashing against the rocks, warm sunlight, long exposure, highly detailed, natural colors, DSLR quality</p>
+          <button class="copy" type="button">Copy</button>
+        </article>
+        <article class="card">
+          <div class="num">REALISTIC · 03</div>
+          <p class="prompt">Close-up macro photo of a dewdrop on a green leaf at sunrise, tiny rainbow refraction inside the drop, soft bokeh background, sharp focus, 100mm macro lens</p>
+          <button class="copy" type="button">Copy</button>
+        </article>
+        <article class="card">
+          <div class="num">REALISTIC · 04</div>
+          <p class="prompt">Cozy modern living room interior, large window with soft morning light, linen sofa, indoor plants, wooden floor, architectural photography, wide angle, realistic</p>
+          <button class="copy" type="button">Copy</button>
+        </article>
+        <article class="card">
+          <div class="num">REALISTIC · 05</div>
+          <p class="prompt">Aerial drone photo of a turquoise lagoon with white sand and a small wooden boat, crystal clear water, midday sun, ultra detailed, vivid but natural colors</p>
+          <button class="copy" type="button">Copy</button>
+        </article>
+        <article class="card">
+          <div class="num">REALISTIC · 06</div>
+          <p class="prompt">Street food vendor at a busy night market, steam rising from the grill, warm lantern light, candid documentary photo, 50mm lens, subtle film grain</p>
+          <button class="copy" type="button">Copy</button>
+        </article>
+        <article class="card">
+          <div class="num">REALISTIC · 07</div>
+          <p class="prompt">Snow-covered pine forest at dawn, thin mist between the trees, soft pink sky, a single wooden cabin with glowing windows, realistic landscape photography</p>
+          <button class="copy" type="button">Copy</button>
+        </article>
+        <article class="card">
+          <div class="num">REALISTIC · 08</div>
+          <p class="prompt">Vintage red car parked on a quiet desert highway at sunset, dust in the air, long shadows, cinematic wide shot, 4k, realistic</p>
+          <button class="copy" type="button">Copy</button>
+        </article>
+      </div>
+    </section>
+    <section id="anime">
+      <h2>Anime <span class="count">8 prompts</span></h2>
+      <div class="grid">
+        <article class="card">
+          <div class="num">ANIME · 01</div>
+          <p class="prompt">Anime girl with long silver hair standing on a rooftop at sunset, city skyline behind her, wind blowing her hair, soft cinematic lighting, detailed eyes, vibrant colors, high quality anime illustration</p>
+          <button class="copy" type="button">Copy</button>
+        </article>
+        <article class="card">
+          <div class="num">ANIME · 02</div>
+          <p class="prompt">Anime boy with a red scarf walking through a snowy village at night, glowing paper lanterns, falling snow, cozy and nostalgic mood, hand-painted background</p>
+          <button class="copy" type="button">Copy</button>
+        </article>
+        <article class="card">
+          <div class="num">ANIME · 03</div>
+          <p class="prompt">Magical academy courtyard in anime style, students with floating books, cherry blossom petals in the air, bright blue sky, clean line art, soft pastel colors</p>
+          <button class="copy" type="button">Copy</button>
+        </article>
+        <article class="card">
+          <div class="num">ANIME · 04</div>
+          <p class="prompt">Cute anime cat cafe interior, a girl in an apron serving tea to fluffy cats, warm light, detailed wooden furniture, pastel palette, wholesome mood</p>
+          <button class="copy" type="button">Copy</button>
+        </article>
+        <article class="card">
+          <div class="num">ANIME · 05</div>
+          <p class="prompt">Anime mecha pilot standing in front of a giant robot inside a hangar, dramatic backlight, sparks and steam, dynamic low angle, detailed mechanical design</p>
+          <button class="copy" type="button">Copy</button>
+        </article>
+        <article class="card">
+          <div class="num">ANIME · 06</div>
+          <p class="prompt">Two friends sitting on a quiet train platform at dusk, summer countryside, sky in orange and purple, slice of life anime scene, soft film look</p>
+          <button class="copy" type="button">Copy</button>
+        </article>
+        <article class="card">
+          <div class="num">ANIME · 07</div>
+          <p class="prompt">Anime warrior girl holding a glowing blue sword on a cliff above a stormy sea, lightning in the sky, flowing cape, epic composition, sharp details</p>
+          <button class="copy" type="button">Copy</button>
+        </article>
+        <article class="card">
+          <div class="num">ANIME · 08</div>
+          <p class="prompt">Lo-fi anime study room at night, a student at a desk wearing headphones, rain on the window, city lights outside, warm desk lamp, cozy aesthetic</p>
+          <button class="copy" type="button">Copy</button>
+        </article>
+      </div>
+    </section>
+    <section id="product">
+      <h2>Product <span class="count">8 prompts</span></h2>
+      <div class="grid">
+        <article class="card">
+          <div class="num">PRODUCT · 01</div>
+          <p class="prompt">Minimalist product photo of a matte black wireless earbud case on a white pedestal, soft studio lighting, subtle shadow, clean background, commercial photography, 4k</p>
+          <button class="copy" type="button">Copy</button>
+        </article>
+        <article class="card">
+          <div class="num">PRODUCT · 02</div>
+          <p class="prompt">Luxury perfume bottle on a marble surface with water droplets, soft gold rim light, dark elegant background, high-end advertising shot</p>
+          <button class="copy" type="button">Copy</button>
+        </article>
+        <article class="card">
+          <div class="num">PRODUCT · 03</div>
+          <p class="prompt">Skincare serum bottle surrounded by green leaves and water ripples, bright natural light, clean spa aesthetic, product mockup</p>
+          <button class="copy" type="button">Copy</button>
+        </article>
+        <article class="card">
+          <div class="num">PRODUCT · 04</div>
+          <p class="prompt">Sneaker floating in mid-air with colorful paint splashes around it, dynamic studio lighting, bold background, sports advertisement style</p>
+          <button class="copy" type="button">Copy</button>
+        </article>
+        <article class="card">
+          <div class="num">PRODUCT · 05</div>
+          <p class="prompt">Coffee bag mockup on a rustic wooden table with scattered coffee beans, warm morning light, shallow depth of field, lifestyle product photo</p>
+          <button class="copy" type="button">Copy</button>
+        </article>
+        <article class="card">
+          <div class="num">PRODUCT · 06</div>
+          <p class="prompt">Smartwatch on a wrist during a morning run, blurred park background, crisp screen detail, natural sunlight, lifestyle advertising photo</p>
+          <button class="copy" type="button">Copy</button>
+        </article>
+        <article class="card">
+          <div class="num">PRODUCT · 07</div>
+          <p class="prompt">Flat lay of a stationery set with notebook, pen and small succulents on a pastel background, top-down view, soft shadows, clean branding mockup</p>
+          <button class="copy" type="button">Copy</button>
+        </article>
+        <article class="card">
+          <div class="num">PRODUCT · 08</div>
+          <p class="prompt">Glass water bottle on a mossy rock beside a mountain stream, fresh eco-friendly vibe, soft daylight, commercial outdoor product photo</p>
+          <button class="copy" type="button">Copy</button>
+        </article>
+      </div>
+    </section>
+    <section id="portrait">
+      <h2>Portrait <span class="count">8 prompts</span></h2>
+      <div class="grid">
+        <article class="card">
+          <div class="num">PORTRAIT · 01</div>
+          <p class="prompt">Studio portrait of a young woman with freckles, soft window light, neutral grey background, 85mm lens, shallow depth of field, natural skin texture, high detail</p>
+          <button class="copy" type="button">Copy</button>
+        </article>
+        <article class="card">
+          <div class="num">PORTRAIT · 02</div>
+          <p class="prompt">Black and white portrait of an elderly fisherman with deep wrinkles and a kind smile, dramatic side lighting, film grain, documentary style</p>
+          <button class="copy" type="button">Copy</button>
+        </article>
+        <article class="card">
+          <div class="num">PORTRAIT · 03</div>
+          <p class="prompt">Cinematic portrait of a man in a trench coat standing in the rain, neon signs reflecting on his face, moody teal and orange tones</p>
+          <button class="copy" type="button">Copy</button>
+        </article>
+        <article class="card">
+          <div class="num">PORTRAIT · 04</div>
+          <p class="prompt">Close-up portrait of a woman wearing traditional jewelry, warm golden hour light, detailed eyes, soft bokeh, editorial photography</p>
+          <button class="copy" type="button">Copy</button>
+        </article>
+        <article class="card">
+          <div class="num">PORTRAIT · 05</div>
+          <p class="prompt">Fashion portrait of a model in a bold red jacket against a yellow wall, hard sunlight, strong shadows, magazine cover style</p>
+          <button class="copy" type="button">Copy</button>
+        </article>
+        <article class="card">
+          <div class="num">PORTRAIT · 06</div>
+          <p class="prompt">Candid portrait of a traveler laughing in a sunflower field, backlit sun flare, warm tones, joyful mood, natural photography</p>
+          <button class="copy" type="button">Copy</button>
+        </article>
+        <article class="card">
+          <div class="num">PORTRAIT · 07</div>
+          <p class="prompt">Environmental portrait of a chef in a busy kitchen, steam and warm light, confident look, shallow depth of field, authentic documentary feel</p>
+          <button class="copy" type="button">Copy</button>
+        </article>
+        <article class="card">
+          <div class="num">PORTRAIT · 08</div>
+          <p class="prompt">Dreamy double exposure portrait of a woman&#x27;s profile blended with a forest landscape, soft colors, artistic, high resolution</p>
+          <button class="copy" type="button">Copy</button>
+        </article>
+      </div>
+    </section>
+    <section id="fantasy">
+      <h2>Fantasy <span class="count">8 prompts</span></h2>
+      <div class="grid">
+        <article class="card">
+          <div class="num">FANTASY · 01</div>
+          <p class="prompt">Epic fantasy castle on a floating cloud island, waterfalls pouring into the sky, golden sunrise, dragons in the distance, highly detailed matte painting</p>
+          <button class="copy" type="button">Copy</button>
+        </article>
+        <article class="card">
+          <div class="num">FANTASY · 02</div>
+          <p class="prompt">Ancient elven city built into giant glowing trees, lanterns and rope bridges, bioluminescent plants, magical mist, concept art</p>
+          <button class="copy" type="button">Copy</button>
+        </article>
+        <article class="card">
+          <div class="num">FANTASY · 03</div>
+          <p class="prompt">A lone knight in ornate silver armor facing a giant dragon on a volcanic mountain, glowing embers, dramatic lighting, epic cinematic scene</p>
+          <button class="copy" type="button">Copy</button>
+        </article>
+        <article class="card">
+          <div class="num">FANTASY · 04</div>
+          <p class="prompt">Wizard&#x27;s tower library with floating books and glowing runes, spiral staircase, candlelight, cozy and mysterious atmosphere, detailed illustration</p>
+          <button class="copy" type="button">Copy</button>
+        </article>
+        <article class="card">
+          <div class="num">FANTASY · 05</div>
+          <p class="prompt">Mystical underwater kingdom with coral palaces, glowing jellyfish lanterns, merfolk silhouettes, rays of light from the surface, fantasy art</p>
+          <button class="copy" type="button">Copy</button>
+        </article>
+        <article class="card">
+          <div class="num">FANTASY · 06</div>
+          <p class="prompt">Crystal desert with giant floating rock formations and two moons in the sky, a caravan of travelers on glowing sand, otherworldly landscape</p>
+          <button class="copy" type="button">Copy</button>
+        </article>
+        <article class="card">
+          <div class="num">FANTASY · 07</div>
+          <p class="prompt">Enchanted garden at midnight with giant glowing mushrooms and fireflies, a stone path leading to a tiny door in a tree, whimsical storybook style</p>
+          <button class="copy" type="button">Copy</button>
+        </article>
+        <article class="card">
+          <div class="num">FANTASY · 08</div>
+          <p class="prompt">Phoenix rising over a ruined city, wings made of fire and golden light, dark stormy sky, powerful and majestic, digital painting</p>
+          <button class="copy" type="button">Copy</button>
+        </article>
+      </div>
+    </section>
+
+    <p class="tip">Tip: change the subject, colors or place in any prompt to make it your own. Not happy with the result? Run it again.</p>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>More prompts and updates on Telegram</p>
+      <!-- Replace the href below if your Telegram link changes -->
+      <a class="tg" href="https://t.me/BuildWithHassoo" target="_blank" rel="noopener noreferrer">Join on Telegram</a>
+      <div class="credit">Built by BuildWithHasso · <a href="../">Free AI Tools</a></div>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.copy').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var text = btn.parentElement.querySelector('.prompt').textContent.trim();
+        function done() {
+          btn.textContent = 'Copied!';
+          btn.classList.add('done');
+          setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1600);
+        }
+        function fallback() {
+          var ta = document.createElement('textarea');
+          ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); done(); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(done, fallback);
+        } else {
+          fallback();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
