@@ -55,6 +55,16 @@
     .btn-follow svg { width: 15px; height: 15px; fill: currentColor; }
     .btn-follow:hover { background: #fff; transform: translateY(-1px); }
 
+
+    /* profile */
+    .profile { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line-2); background: var(--panel); flex: 0 0 auto; }
+    .avatar.big { width: 72px; height: 72px; margin-bottom: 10px; }
+    .who { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+    .who strong { font-weight: 800; letter-spacing: -0.01em; }
+    .who span, .cta .handle { color: var(--muted); font-size: 0.82rem; }
+    .cta .handle { margin: 2px auto 10px; }
+
     /* hero */
     header.hero { padding: 36px 0 26px; }
     .kicker { display: inline-block; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--amber); margin-bottom: 16px; }
@@ -132,8 +142,8 @@
     .cta p { color: var(--muted); max-width: 44ch; margin: 6px auto 20px; }
 
     footer { padding: 40px 0 56px; text-align: center; color: var(--faint); font-size: 0.86rem; }
-    footer .tg { display: inline-block; margin-bottom: 18px; color: var(--text); text-decoration: none; font-weight: 600; border: 1px solid var(--line-2); border-radius: 999px; padding: 10px 20px; }
-    footer .tg:hover { border-color: var(--amber); }
+    footer .tg { display: inline-flex; align-items: center; margin-bottom: 18px; color: #070708; background: #29a9eb; text-decoration: none; font-weight: 700; font-size: 0.95rem; border-radius: 999px; padding: 12px 24px; transition: transform 0.12s ease; }
+    footer .tg:hover { transform: translateY(-1px); background: #4cbaf2; }
     footer a.plain { color: var(--muted); }
     footer p + p { margin-top: 6px; }
 
@@ -160,10 +170,13 @@
 <body>
   <div class="wrap">
     <div class="top">
-      <div class="brand"><span class="rec" aria-hidden="true"></span>Hassoo</div>
+      <div class="profile">
+        <img class="avatar" src="pfp.jpg" width="44" height="44" alt="Hassoo profile photo">
+        <div class="who"><strong>Hassoo</strong><span>@Hasnain_Akhtar_</span></div>
+      </div>
       <a class="btn-follow" href="https://x.com/Hasnain_Akhtar_" target="_blank" rel="noopener noreferrer" aria-label="Follow Hassoo on X">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-        <span>Follow Hassoo</span>
+        <span>Follow</span>
       </a>
     </div>
 
@@ -206,18 +219,20 @@
       </section>
 
       <section class="cta" aria-labelledby="fh">
-        <h2 id="fh">Like this tool? Follow Hassoo.</h2>
+        <img class="avatar big" src="pfp.jpg" width="72" height="72" alt="Hassoo profile photo">
+        <h2 id="fh">Hassoo</h2>
+        <p class="handle">@Hasnain_Akhtar_</p>
         <p>I build free AI tools and share them on X. Follow so you do not miss the next one.</p>
         <a class="btn-follow" href="https://x.com/Hasnain_Akhtar_" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-          <span>Follow Hassoo</span>
+          <span>Follow</span>
         </a>
       </section>
     </main>
 
     <footer>
       <!-- Replace the href below if your Telegram link changes -->
-      <a class="tg" href="https://t.me/BuildWithHassoo" target="_blank" rel="noopener noreferrer">More tools and updates on Telegram</a>
+      <a class="tg" href="https://t.me/BuildWithHassoo" target="_blank" rel="noopener noreferrer">Join Telegram for more updates</a>
       <p>Built by Hassoo · <a class="plain" href="https://buildwithhassoo.vercel.app/">More free tools</a></p>
       <p>Please keep prompts safe: no explicit content, no violence, and no fake videos of real people.</p>
     </footer>
