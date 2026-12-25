@@ -57,7 +57,7 @@
 
 
     /* profile */
-    .profile { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .profile { display: flex; color: inherit; text-decoration: none; align-items: center; gap: 11px; min-width: 0; }
     .avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line-2); background: var(--panel); flex: 0 0 auto; }
     .avatar.big { width: 72px; height: 72px; margin-bottom: 10px; }
     .who { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
@@ -170,11 +170,11 @@
 <body>
   <div class="wrap">
     <div class="top">
-      <div class="profile">
+      <a class="profile" href="https://x.com/BuildWithHassoo" target="_blank" rel="noopener noreferrer" aria-label="Open Hassoo on X">
         <img class="avatar" src="pfp.jpg" width="44" height="44" alt="Hassoo profile photo">
-        <div class="who"><strong>Hassoo</strong><span>@Hasnain_Akhtar_</span></div>
-      </div>
-      <a class="btn-follow" href="https://x.com/Hasnain_Akhtar_" target="_blank" rel="noopener noreferrer" aria-label="Follow Hassoo on X">
+        <div class="who"><strong>Hassoo</strong><span>@BuildWithHassoo</span></div>
+      </a>
+      <a class="btn-follow" href="https://x.com/BuildWithHassoo" target="_blank" rel="noopener noreferrer" aria-label="Follow Hassoo on X">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
         <span>Follow</span>
       </a>
@@ -221,9 +221,9 @@
       <section class="cta" aria-labelledby="fh">
         <img class="avatar big" src="pfp.jpg" width="72" height="72" alt="Hassoo profile photo">
         <h2 id="fh">Hassoo</h2>
-        <p class="handle">@Hasnain_Akhtar_</p>
+        <p class="handle">@BuildWithHassoo</p>
         <p>I build free AI tools and share them on X. Follow so you do not miss the next one.</p>
-        <a class="btn-follow" href="https://x.com/Hasnain_Akhtar_" target="_blank" rel="noopener noreferrer">
+        <a class="btn-follow" href="https://x.com/BuildWithHassoo" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
           <span>Follow</span>
         </a>
