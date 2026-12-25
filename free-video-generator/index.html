@@ -169,8 +169,8 @@
 
     <header class="hero">
       <span class="kicker mono">Text to video · Free</span>
-      <h1>Free AI <span>Video Generator</span></h1>
-      <p class="lede">Generate free AI videos. Limited credits available.</p>
+      <h1 id="title-main">Free AI <span>Video Generator</span></h1>
+      <p class="lede" id="lede">Generate free AI videos. Limited credits available.</p>
     </header>
 
     <main>
@@ -183,7 +183,7 @@
         <div class="go">
           <button class="btn primary" id="go" type="submit">Generate video</button>
         </div>
-        <div class="note" role="note">Credits are limited and a video can take a few minutes. A quick free sign-in window may open the first time you generate. If it fails, try again later.</div>
+        <div class="note" role="note" id="note">Credits are limited and a video can take a few minutes. A quick free sign-in window may open the first time you generate. If it fails, try again later.</div>
         <div class="msg" id="msg" role="status" aria-live="polite"></div>
       </form>
 
@@ -228,6 +228,11 @@
   <script src="https://js.puter.com/v2/" defer></script>
   <script>
     // PURE-START
+    // Set UNLIMITED to true ONLY after your own credits system is live and
+    // really lets people generate without running out. Until then the page
+    // stays honest about limited credits.
+    var UNLIMITED = false;
+
     var MODEL = 'wan-ai/wan2.7-t2v';
     var PROMPTS = [
       'A golden retriever running through shallow ocean waves at sunset, slow motion, cinematic lighting, camera tracking alongside',
@@ -262,6 +267,17 @@
       if (/credit|insufficient|balance|quota|limit|funds|payment/i.test(m)) return 'Free credits are used up for now. Try again later.';
       if (/moderat|policy|safety|blocked|not allowed|nsfw/i.test(m)) return 'That prompt was not accepted. Try a different, family-friendly prompt.';
       return 'Could not make the video. The free tier may be busy, so try again later or use a shorter prompt.';
+    }
+    function applyLabels(on, els, doc) {
+      if (!on) return false;
+      doc.title = 'Free Unlimited Video Generator';
+      els.title.textContent = 'Free ';
+      var span = doc.createElement('span');
+      span.textContent = 'Unlimited Video Generator';
+      els.title.appendChild(span);
+      els.lede.textContent = 'Generate free, unlimited AI videos.';
+      els.note.textContent = 'A video can take a few minutes, so keep this tab open. A quick free sign-in window may open the first time you generate.';
+      return true;
     }
     function toVideo(r, doc) {
       if (r && r.nodeType === 1) return r;
@@ -407,6 +423,7 @@
       });
     }
 
+    applyLabels(UNLIMITED, { title: $('title-main'), lede: $('lede'), note: $('note') }, document);
     form.addEventListener('submit', function (e) { e.preventDefault(); generate(); });
     again.addEventListener('click', function () { promptEl.focus(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
     updateCount();
