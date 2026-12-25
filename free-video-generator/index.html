@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free AI Video Generator</title>
+  <meta name="description" content="Generate free AI videos. Limited credits available. Type a prompt and get a short video clip.">
+  <meta name="theme-color" content="#070708">
+  <meta property="og:title" content="Free AI Video Generator">
+  <meta property="og:description" content="Generate free AI videos. Limited credits available.">
+  <meta property="og:type" content="website">
+  <style>
+    :root {
+      --bg: #070708;
+      --panel: #0f0f12;
+      --panel-2: #141418;
+      --line: #25252c;
+      --line-2: #34343e;
+      --text: #f4f1ec;
+      --muted: #9a97a3;
+      --faint: #62606b;
+      --ember: #ff5a36;
+      --amber: #ffb02e;
+      --bad: #ff7a8a;
+      --ok: #6ee7a8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { color-scheme: dark; scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(900px 420px at 15% -120px, rgba(255, 90, 54, 0.14), transparent 70%),
+        radial-gradient(700px 380px at 95% 10%, rgba(255, 176, 46, 0.07), transparent 70%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    [hidden] { display: none !important; }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+
+    /* top bar */
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 20px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -0.02em; font-size: 1.05rem; }
+    .rec { width: 10px; height: 10px; border-radius: 50%; background: var(--ember); box-shadow: 0 0 0 4px rgba(255, 90, 54, 0.2); animation: pulse 1.8s ease-in-out infinite; }
+    @keyframes pulse { 50% { box-shadow: 0 0 0 7px rgba(255, 90, 54, 0.05); } }
+
+    .btn-follow {
+      display: inline-flex; align-items: center; gap: 9px; text-decoration: none; font-weight: 700; font-size: 0.92rem;
+      color: #070708; background: var(--text); padding: 10px 18px; border-radius: 999px;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .btn-follow svg { width: 15px; height: 15px; fill: currentColor; }
+    .btn-follow:hover { background: #fff; transform: translateY(-1px); }
+
+    /* hero */
+    header.hero { padding: 36px 0 26px; }
+    .kicker { display: inline-block; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--amber); margin-bottom: 16px; }
+    h1 { font-size: clamp(2.3rem, 8vw, 4.6rem); line-height: 1; letter-spacing: -0.045em; font-weight: 800; }
+    h1 span { background: linear-gradient(90deg, var(--ember), var(--amber)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lede { margin-top: 16px; color: var(--muted); font-size: clamp(1.02rem, 2.4vw, 1.2rem); max-width: 46ch; }
+
+    /* studio */
+    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 22px; }
+    label.lbl { display: block; font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); margin-bottom: 8px; }
+    textarea {
+      width: 100%; min-height: 112px; resize: vertical; font: inherit; font-size: 1.02rem; line-height: 1.5; color: var(--text);
+      background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; outline: none; transition: border-color 0.12s ease;
+    }
+    textarea::placeholder { color: var(--faint); }
+    textarea:focus { border-color: var(--ember); }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
+    .count { font-size: 0.76rem; color: var(--faint); }
+    .go { display: flex; gap: 12px; align-items: center; margin-top: 18px; flex-wrap: wrap; }
+    .btn {
+      cursor: pointer; font: inherit; font-weight: 700; font-size: 1rem; border-radius: 14px; padding: 14px 28px; border: 1px solid transparent;
+      transition: transform 0.1s ease, opacity 0.12s ease, border-color 0.12s ease;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn.primary { color: #070708; background: linear-gradient(90deg, var(--ember), var(--amber)); }
+    .btn.primary:hover:not(:disabled) { opacity: 0.93; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn.ghost { color: var(--text); background: transparent; border-color: var(--line-2); padding: 11px 18px; font-size: 0.9rem; }
+    .btn.ghost:hover { border-color: var(--muted); }
+    a.btn { text-decoration: none; display: inline-block; }
+    .btn:focus-visible, a:focus-visible, textarea:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+
+    .note {
+      margin-top: 16px; font-size: 0.88rem; color: var(--amber); background: rgba(255, 176, 46, 0.07);
+      border: 1px solid rgba(255, 176, 46, 0.22); border-radius: 12px; padding: 11px 14px;
+    }
+    .msg { min-height: 1.4em; margin-top: 12px; font-size: 0.92rem; color: var(--muted); }
+    .msg.err { color: var(--bad); }
+
+    /* stage */
+    .strip { height: 14px; margin: 26px 0 0; background: repeating-linear-gradient(90deg, #1b1b20 0 14px, transparent 14px 26px); border-radius: 3px; opacity: 0.9; }
+    .stage {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--line); border-radius: 6px;
+      display: grid; place-items: center; overflow: hidden; margin: 8px 0;
+    }
+    .stage video { width: 100%; height: 100%; object-fit: contain; display: block; background: #000; }
+    .placeholder, .loading { text-align: center; padding: 24px; color: var(--faint); font-size: 0.95rem; max-width: 420px; }
+    .loading { color: var(--muted); }
+    .spin { width: 38px; height: 38px; margin: 0 auto 14px; border: 3px solid var(--line-2); border-top-color: var(--ember); border-radius: 50%; animation: spin 0.9s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .timer { margin-top: 6px; font-size: 0.8rem; color: var(--faint); }
+    .result-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-top: 14px; }
+    .result-bar .btns { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    /* prompts */
+    section.block { margin-top: 44px; }
+    h2 { font-size: 1.45rem; letter-spacing: -0.025em; margin-bottom: 4px; }
+    .sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 16px; }
+    .prompts { display: grid; gap: 10px; counter-reset: p; }
+    .pcard { display: flex; gap: 14px; align-items: center; justify-content: space-between; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; counter-increment: p; }
+    .pcard:hover { border-color: var(--line-2); }
+    .pcard .txt { display: flex; gap: 14px; align-items: flex-start; min-width: 0; }
+    .pcard .txt::before { content: counter(p, decimal-leading-zero); font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--ember); font-size: 0.8rem; padding-top: 3px; }
+    .pcard p { font-size: 0.95rem; color: #dcd9e0; }
+    .pcard .btns { display: flex; gap: 8px; flex: 0 0 auto; }
+    .btn.small { padding: 8px 14px; font-size: 0.82rem; border-radius: 10px; }
+    .btn.done { background: var(--ok); color: #070708; border-color: transparent; }
+
+    /* follow cta */
+    .cta {
+      margin-top: 48px; text-align: center; padding: 34px 22px; border: 1px solid var(--line); border-radius: 22px;
+      background: linear-gradient(180deg, rgba(255, 90, 54, 0.09), transparent), var(--panel);
+    }
+    .cta h2 { font-size: clamp(1.4rem, 4.5vw, 2rem); }
+    .cta p { color: var(--muted); max-width: 44ch; margin: 6px auto 20px; }
+
+    footer { padding: 40px 0 56px; text-align: center; color: var(--faint); font-size: 0.86rem; }
+    footer .tg { display: inline-block; margin-bottom: 18px; color: var(--text); text-decoration: none; font-weight: 600; border: 1px solid var(--line-2); border-radius: 999px; padding: 10px 20px; }
+    footer .tg:hover { border-color: var(--amber); }
+    footer a.plain { color: var(--muted); }
+    footer p + p { margin-top: 6px; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+      background: var(--text); color: #070708; font-weight: 700; font-size: 0.88rem; padding: 10px 18px; border-radius: 999px; transition: all 0.2s ease; z-index: 20;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 620px) {
+      .panel { padding: 18px; border-radius: 16px; }
+      .btn.primary { width: 100%; }
+      .pcard { flex-direction: column; align-items: stretch; }
+      .pcard .btns { justify-content: flex-start; }
+      .top .btn-follow { padding: 9px 14px; font-size: 0.85rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .rec, .spin { animation-duration: 4s; }
+      .btn, .btn-follow, .toast, textarea { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand"><span class="rec" aria-hidden="true"></span>Hassoo</div>
+      <a class="btn-follow" href="https://x.com/Hasnain_Akhtar_" target="_blank" rel="noopener noreferrer" aria-label="Follow Hassoo on X">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <span>Follow Hassoo</span>
+      </a>
+    </div>
+
+    <header class="hero">
+      <span class="kicker mono">Text to video · Free</span>
+      <h1>Free AI <span>Video Generator</span></h1>
+      <p class="lede">Generate free AI videos. Limited credits available.</p>
+    </header>
+
+    <main>
+      <form class="panel" id="form" novalidate>
+        <label class="lbl" for="prompt">Describe your video</label>
+        <textarea id="prompt" maxlength="400" placeholder="e.g. a paper boat floating down a forest stream, sunlight through the leaves, smooth tracking shot"></textarea>
+        <div class="row">
+          <span class="count mono" id="count">0 / 400</span>
+        </div>
+        <div class="go">
+          <button class="btn primary" id="go" type="submit">Generate video</button>
+        </div>
+        <div class="note" role="note">Credits are limited and a video can take a few minutes. A quick free sign-in window may open the first time you generate. If it fails, try again later.</div>
+        <div class="msg" id="msg" role="status" aria-live="polite"></div>
+      </form>
+
+      <div class="strip" aria-hidden="true"></div>
+      <div class="stage" id="stage"><div class="placeholder">Your video will appear here.</div></div>
+      <div class="strip" aria-hidden="true"></div>
+
+      <div class="result-bar" id="bar" hidden>
+        <span class="count mono" id="info"></span>
+        <div class="btns">
+          <a class="btn primary small" id="dl" href="#" download>Download video</a>
+          <button class="btn ghost small" id="again" type="button">Make another</button>
+        </div>
+      </div>
+
+      <section class="block" aria-labelledby="ph">
+        <h2 id="ph">Ready prompts</h2>
+        <p class="sub">Tap Use to try one, or Copy to take it anywhere.</p>
+        <div class="prompts" id="prompts"></div>
+      </section>
+
+      <section class="cta" aria-labelledby="fh">
+        <h2 id="fh">Like this tool? Follow Hassoo.</h2>
+        <p>I build free AI tools and share them on X. Follow so you do not miss the next one.</p>
+        <a class="btn-follow" href="https://x.com/Hasnain_Akhtar_" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          <span>Follow Hassoo</span>
+        </a>
+      </section>
+    </main>
+
+    <footer>
+      <!-- Replace the href below if your Telegram link changes -->
+      <a class="tg" href="https://t.me/BuildWithHassoo" target="_blank" rel="noopener noreferrer">More tools and updates on Telegram</a>
+      <p>Built by Hassoo · <a class="plain" href="../">More free tools</a></p>
+      <p>Please keep prompts safe: no explicit content, no violence, and no fake videos of real people.</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://js.puter.com/v2/" defer></script>
+  <script>
+    // PURE-START
+    var MODEL = 'wan-ai/wan2.7-t2v';
+    var PROMPTS = [
+      'A golden retriever running through shallow ocean waves at sunset, slow motion, cinematic lighting, camera tracking alongside',
+      'A neon-lit rainy street in a futuristic city at night, a lone figure with an umbrella walking away, reflections on wet pavement, slow dolly shot',
+      'Macro shot of a coffee cup with steam rising, soft morning light through a window, shallow depth of field, gentle camera push-in',
+      'A paper boat floating down a small stream in a green forest, sunlight filtering through the leaves, smooth tracking shot, peaceful mood',
+      'Aerial drone shot flying over snowy mountains at sunrise, golden light on the peaks, clouds drifting below, smooth forward motion'
+    ];
+
+    function cleanPrompt(s) {
+      return String(s || '').replace(/\s+/g, ' ').trim().slice(0, 400);
+    }
+    function slugify(s) {
+      var t = String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40).replace(/-+$/, '');
+      return t || 'video';
+    }
+    function fmtElapsed(sec) {
+      sec = Math.max(0, Math.floor(sec));
+      var m = Math.floor(sec / 60), s = sec % 60;
+      return m + ':' + (s < 10 ? '0' : '') + s;
+    }
+    function isDemo(search) {
+      return /(?:^|[?&])demo=1(?:&|$)/.test(String(search || ''));
+    }
+    function describeError(err) {
+      var m = '';
+      if (typeof err === 'string') m = err;
+      else if (err && typeof err.message === 'string') m = err.message;
+      else if (err && err.error && typeof err.error.message === 'string') m = err.error.message;
+      else if (err && typeof err.error === 'string') m = err.error;
+      if (/cancel|closed|denied|dismiss|auth/i.test(m)) return 'Sign-in was cancelled. The free sign-in is needed to use your free credits. Press Generate to try again.';
+      if (/credit|insufficient|balance|quota|limit|funds|payment/i.test(m)) return 'Free credits are used up for now. Try again later.';
+      if (/moderat|policy|safety|blocked|not allowed|nsfw/i.test(m)) return 'That prompt was not accepted. Try a different, family-friendly prompt.';
+      return 'Could not make the video. The free tier may be busy, so try again later or use a shorter prompt.';
+    }
+    function toVideo(r, doc) {
+      if (r && r.nodeType === 1) return r;
+      var src = typeof r === 'string' ? r : (r && (r.url || r.src));
+      if (!src) return null;
+      var v = doc.createElement('video');
+      v.src = src;
+      return v;
+    }
+    // PURE-END
+
+    var $ = function (id) { return document.getElementById(id); };
+    var form = $('form'), promptEl = $('prompt'), goBtn = $('go'), msg = $('msg'), stage = $('stage');
+    var bar = $('bar'), info = $('info'), dl = $('dl'), again = $('again'), count = $('count');
+    var toastTimer;
+
+    function toast(t) {
+      var el = $('toast'); el.textContent = t; el.classList.add('show');
+      clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove('show'); }, 1700);
+    }
+    function copyText(text, btn) {
+      function done() {
+        toast('Copied');
+        if (btn) { btn.textContent = 'Copied!'; btn.classList.add('done'); setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1400); }
+      }
+      function fallback() {
+        var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) { toast('Copy failed'); }
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+      else fallback();
+    }
+
+    /* ready prompts */
+    var pBox = $('prompts');
+    PROMPTS.forEach(function (t) {
+      var card = document.createElement('div'); card.className = 'pcard';
+      var txt = document.createElement('div'); txt.className = 'txt';
+      var p = document.createElement('p'); p.textContent = t; txt.appendChild(p);
+      var btns = document.createElement('div'); btns.className = 'btns';
+      var use = document.createElement('button'); use.type = 'button'; use.className = 'btn primary small'; use.textContent = 'Use';
+      use.addEventListener('click', function () {
+        promptEl.value = t; updateCount(); promptEl.focus();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      var cp = document.createElement('button'); cp.type = 'button'; cp.className = 'btn ghost small'; cp.textContent = 'Copy';
+      cp.addEventListener('click', function () { copyText(t, cp); });
+      btns.appendChild(use); btns.appendChild(cp);
+      card.appendChild(txt); card.appendChild(btns); pBox.appendChild(card);
+    });
+
+    function updateCount() { count.textContent = promptEl.value.length + ' / 400'; }
+    promptEl.addEventListener('input', updateCount);
+    promptEl.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); form.requestSubmit(); }
+    });
+    function setMsg(t, isErr) { msg.textContent = t || ''; msg.className = 'msg' + (isErr ? ' err' : ''); }
+
+    var busy = false, token = 0, timerId = null, startedAt = 0, objectUrl = null;
+    function revoke() { if (objectUrl) { URL.revokeObjectURL(objectUrl); objectUrl = null; } }
+    function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+
+    function showPlaceholder(text) {
+      stage.textContent = '';
+      var d = document.createElement('div'); d.className = 'placeholder'; d.textContent = text; stage.appendChild(d);
+    }
+    function showLoading() {
+      stage.textContent = '';
+      var box = document.createElement('div'); box.className = 'loading';
+      var sp = document.createElement('div'); sp.className = 'spin';
+      var tx = document.createElement('div'); tx.textContent = 'Making your video. This can take a few minutes, so keep this tab open.';
+      var tm = document.createElement('div'); tm.className = 'timer mono'; tm.id = 'timer'; tm.textContent = '0:00';
+      box.appendChild(sp); box.appendChild(tx); box.appendChild(tm); stage.appendChild(box);
+      bar.hidden = true;
+    }
+    function setBusy(b) {
+      busy = b;
+      goBtn.disabled = b; again.disabled = b;
+      goBtn.textContent = b ? 'Generating...' : 'Generate video';
+    }
+
+    function prepareDownload(video, name) {
+      var src = video.currentSrc || video.src;
+      dl.setAttribute('download', name);
+      dl.removeAttribute('target');
+      dl.textContent = 'Download video';
+      if (!src) { dl.hidden = true; return; }
+      dl.hidden = false;
+      if (/^(blob|data):/i.test(src)) { dl.href = src; return; }
+      dl.href = src; dl.target = '_blank'; dl.rel = 'noopener noreferrer'; dl.removeAttribute('download'); dl.textContent = 'Open video';
+      fetch(src).then(function (r) { if (!r.ok) throw new Error('x'); return r.blob(); }).then(function (b) {
+        revoke(); objectUrl = URL.createObjectURL(b);
+        dl.href = objectUrl; dl.setAttribute('download', name); dl.removeAttribute('target'); dl.textContent = 'Download video';
+      }).catch(function () { /* keep the plain open link */ });
+    }
+
+    function generate() {
+      if (busy) return;
+      var prompt = cleanPrompt(promptEl.value);
+      if (!prompt) { setMsg('Write a prompt first. One short scene works best.', true); promptEl.focus(); return; }
+      if (!window.puter || !puter.ai || typeof puter.ai.txt2vid !== 'function') {
+        setMsg('The video engine did not load. Check your internet or turn off your ad blocker, then refresh the page.', true);
+        return;
+      }
+      var my = ++token;
+      setMsg(''); revoke(); setBusy(true); showLoading();
+      startedAt = Date.now();
+      stopTimer();
+      timerId = setInterval(function () {
+        var t = $('timer'); if (t) t.textContent = fmtElapsed((Date.now() - startedAt) / 1000);
+        if (Date.now() - startedAt > 6 * 60 * 1000 && my === token) {
+          token++; stopTimer(); setBusy(false); showPlaceholder('No video yet.');
+          setMsg('This is taking too long. The free tier may be busy, so try again later.', true);
+        }
+      }, 1000);
+
+      var p;
+      try {
+        p = isDemo(location.search) ? puter.ai.txt2vid(prompt, true) : puter.ai.txt2vid(prompt, { model: MODEL });
+      } catch (e) { p = Promise.reject(e); }
+
+      Promise.resolve(p).then(function (res) {
+        if (my !== token) return;
+        stopTimer();
+        var v = toVideo(res, document);
+        if (!v) throw new Error('empty');
+        v.controls = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', '');
+        stage.textContent = ''; stage.appendChild(v);
+        var tryPlay = function () { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); };
+        if (v.readyState >= 2) tryPlay(); else v.addEventListener('loadeddata', tryPlay);
+        info.textContent = prompt.length > 70 ? prompt.slice(0, 67) + '...' : prompt;
+        bar.hidden = false;
+        prepareDownload(v, slugify(prompt) + '.mp4');
+        setBusy(false);
+      }).catch(function (err) {
+        if (my !== token) return;
+        stopTimer(); setBusy(false);
+        showPlaceholder('No video yet.');
+        setMsg(describeError(err), true);
+        if (window.console) console.warn('txt2vid failed', err);
+      });
+    }
+
+    form.addEventListener('submit', function (e) { e.preventDefault(); generate(); });
+    again.addEventListener('click', function () { promptEl.focus(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    updateCount();
+  </script>
+</body>
+</html>
