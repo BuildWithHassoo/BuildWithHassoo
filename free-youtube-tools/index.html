@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free YouTube Tools Pack | BuildWithHassoo</title>
+  <meta name="description" content="Free copy-and-paste AI prompts for YouTube titles, descriptions, video notes and channel ideas.">
+  <style>
+    :root { --bg:#0f0f0f; --panel:#181818; --panel2:#212121; --line:#303030; --text:#f1f1f1; --muted:#aaa; --red:#ff0033; --ok:#2ba640; }
+    * { box-sizing: border-box; margin: 0; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body { font-family: Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    [hidden] { display: none !important; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 22px 18px 56px; }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 30px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.01em; }
+    .play { width: 34px; height: 24px; border-radius: 7px; background: var(--red); display: grid; place-items: center; }
+    .play::after { content: ""; border-left: 9px solid #fff; border-top: 5.5px solid transparent; border-bottom: 5.5px solid transparent; margin-left: 2px; }
+    .top a.x { color: var(--text); text-decoration: none; font-size: .88rem; font-weight: 600; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; }
+    .top a.x:hover { background: var(--panel2); }
+    .tag { display: inline-block; background: var(--panel2); border-radius: 999px; padding: 6px 13px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    h1 { font-size: clamp(2.1rem, 9vw, 3.1rem); line-height: 1.06; letter-spacing: -.035em; margin: 16px 0 12px; }
+    h1 span { color: var(--red); }
+    .sub { color: var(--muted); font-size: 1.08rem; max-width: 46ch; }
+    .steps { list-style: none; padding: 0; margin: 28px 0 8px; display: grid; gap: 10px; }
+    .steps li { display: flex; align-items: center; gap: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+    .num { width: 30px; height: 30px; border-radius: 50%; background: var(--panel2); display: grid; place-items: center; font-weight: 800; flex: 0 0 auto; }
+    .num.done { background: var(--ok); }
+    .steps b { display: block; }
+    .steps small { color: var(--muted); }
+    .btn { display: flex; align-items: center; justify-content: center; width: 100%; font: inherit; font-weight: 700; font-size: 1.05rem; padding: 16px; border-radius: 999px; border: 0; cursor: pointer; text-decoration: none; margin-top: 12px; transition: transform .1s ease, opacity .15s ease; }
+    .btn:active { transform: scale(.99); }
+    .btn.follow { background: #fff; color: #0f0f0f; }
+    .btn.unlock { background: var(--red); color: #fff; }
+    .btn.tg { background: var(--panel2); color: var(--text); border: 1px solid var(--line); }
+    .btn:disabled { opacity: .4; cursor: not-allowed; }
+    .btn:focus-visible, .copy:focus-visible { outline: 3px solid #3ea6ff; outline-offset: 2px; }
+    .note { color: var(--muted); font-size: .82rem; text-align: center; margin-top: 14px; }
+    .section { margin-top: 30px; }
+    .section h2 { font-size: 1.25rem; letter-spacing: -.01em; margin-bottom: 4px; }
+    .section p.d { color: var(--muted); font-size: .9rem; margin-bottom: 8px; }
+    .prompt { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 13px 14px; margin-top: 10px; display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; font-size: .95rem; }
+    .prompt span { min-width: 0; overflow-wrap: anywhere; }
+    .copy { flex: 0 0 auto; font: inherit; font-weight: 700; font-size: .8rem; background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px; cursor: pointer; }
+    .copy:hover { background: #2d2d2d; }
+    .copy.done { background: var(--ok); border-color: var(--ok); }
+    .foot { text-align: center; margin-top: 34px; font-size: .9rem; color: var(--muted); }
+    .foot a { color: var(--text); font-weight: 600; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand"><span class="play" aria-hidden="true"></span>Free YouTube Tools</div>
+      <a class="x" href="https://x.com/BuildWithHassoo" target="_blank" rel="noopener noreferrer">@BuildWithHassoo</a>
+    </div>
+
+    <header>
+      <span class="tag">Free &middot; Copy and paste</span>
+      <h1>Free YouTube <span>Tools</span> Pack</h1>
+      <p class="sub">Unlock free prompts for titles, descriptions, video notes and channel ideas.</p>
+    </header>
+
+    <main>
+      <section id="gate" aria-label="Unlock steps">
+        <ol class="steps">
+          <li><span class="num" id="n1">1</span><div><b>Follow @BuildWithHassoo</b><small>Opens my X profile in a new tab</small></div></li>
+          <li><span class="num" id="n2">2</span><div><b>Click Unlock</b><small>The prompts appear right here</small></div></li>
+        </ol>
+        <a class="btn follow" id="follow" href="https://x.com/BuildWithHassoo" target="_blank" rel="noopener noreferrer">Follow @BuildWithHassoo</a>
+        <button class="btn unlock" id="unlock" type="button" disabled>Unlock Free Prompts</button>
+        <p class="note">No email needed and nothing is stored. This page cannot check your follow, so please follow honestly.</p>
+      </section>
+
+      <section id="pack" hidden aria-label="Prompt pack"></section>
+    </main>
+
+    <p class="foot"><a href="../">More free tools</a></p>
+  </div>
+
+<script>
+  var PACK = [
+    { title: 'Video Title Prompts', desc: 'Replace the [brackets] with your own details.', items: [
+      'Give me 10 YouTube title ideas for a video about [topic]. Keep each under 60 characters and make them honest, not clickbait.',
+      'Rewrite this title in 5 different styles (how-to, question, list, story, bold claim): [your title]',
+      'Here is my video outline: [outline]. Suggest 5 titles and tell me which one is clearest and why.',
+      'Make this title shorter and easier to understand without losing the main idea: [your title]',
+      'Give me 5 title ideas for beginners who want to learn [skill], each promising one specific result.'
+    ]},
+    { title: 'Description Prompts', desc: 'Good descriptions help viewers and search.', items: [
+      'Write a YouTube description for a video about [topic]. First 2 lines should say what the viewer will learn, then a short summary and 3 related keywords.',
+      'Turn this transcript into a clear description with a 5-line summary and a timestamp list: [paste transcript]',
+      'Write a short description for a Short about [topic], under 150 characters, with a friendly call to subscribe.',
+      'Give me a reusable description footer with spots for my links, social handles and a thank-you line.'
+    ]},
+    { title: 'Video Notes Prompts', desc: 'Use with a transcript or your own script.', items: [
+      'Summarize this video transcript in 7 bullet points, then list 3 key takeaways: [paste transcript]',
+      'Make study notes from this transcript with headings, short explanations and one example for each main idea: [paste transcript]',
+      'Create 8 quiz questions with answers from this video transcript so I can test myself: [paste transcript]',
+      'List every tool, book or person mentioned in this transcript, with one line about each: [paste transcript]'
+    ]},
+    { title: 'Channel Ideas', desc: 'For when you do not know what to post next.', items: [
+      'Suggest 10 YouTube channel ideas that mix my interest in [interest] with my skill in [skill]. Add who each channel is for.',
+      'Plan 12 video ideas for a new channel about [niche]. Order them from easiest to make to hardest.',
+      'Give me a 4-week posting plan for a small channel about [niche], with 2 videos per week and a simple goal for each week.',
+      'Look at this channel idea: [idea]. List 3 strengths, 3 weaknesses and one small test I can try this week.'
+    ]}
+  ];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var followed = false;
+  $('follow').addEventListener('click', function () {
+    followed = true; $('unlock').disabled = false;
+    $('n1').classList.add('done'); $('n1').textContent = '\u2713';
+  });
+
+  function copy(text, btn) {
+    function ok() { btn.textContent = 'Copied'; btn.classList.add('done'); setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1300); }
+    function fb() {
+      var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); ok(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fb); else fb();
+  }
+
+  $('unlock').addEventListener('click', function () {
+    if (!followed) return;
+    var box = $('pack'); box.textContent = '';
+    PACK.forEach(function (sec) {
+      var s = document.createElement('div'); s.className = 'section';
+      var h = document.createElement('h2'); h.textContent = sec.title;
+      var d = document.createElement('p'); d.className = 'd'; d.textContent = sec.desc;
+      s.appendChild(h); s.appendChild(d);
+      sec.items.forEach(function (t) {
+        var row = document.createElement('div'); row.className = 'prompt';
+        var sp = document.createElement('span'); sp.textContent = t;
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'copy'; b.textContent = 'Copy';
+        b.addEventListener('click', function () { copy(t, b); });
+        row.appendChild(sp); row.appendChild(b); s.appendChild(row);
+      });
+      box.appendChild(s);
+    });
+    var tg = document.createElement('a'); tg.className = 'btn tg'; tg.href = 'https://t.me/BuildWithHassoo';
+    tg.target = '_blank'; tg.rel = 'noopener noreferrer'; tg.textContent = 'Join Telegram for more free tools';
+    box.appendChild(tg);
+    $('gate').hidden = true; box.hidden = false; window.scrollTo(0, 0);
+  });
+</script>
+</body>
+</html>
