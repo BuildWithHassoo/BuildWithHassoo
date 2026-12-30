@@ -27,6 +27,10 @@
     footer { text-align: center; color: var(--muted); font-size: .88rem; padding: 26px 20px 34px; }
     footer a { color: var(--text); font-weight: 700; text-decoration: none; }
     footer a:hover { text-decoration: underline; }
+    footer .built { font-size: 1rem; color: var(--text); }
+    footer .follow { display: inline-block; margin-top: 14px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--text); font-weight: 700; font-size: .84rem; text-decoration: none; }
+    footer .follow:hover { border-color: var(--accent); text-decoration: none; }
+    footer .more { margin-top: 14px; font-size: .88rem; }
     footer p + p { margin-top: 6px; font-size: .78rem; }
     @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
   </style>
@@ -50,7 +54,9 @@
     </section>
   </main>
   <footer>
-    <p>Built by <a href="https://x.com/BuildWithHassoo" target="_blank" rel="noopener noreferrer">@BuildWithHassoo</a> &middot; <a href="../">More free tools</a></p>
+    <p class="built">Built by <a href="https://x.com/BuildWithHassoo" target="_blank" rel="noopener noreferrer">@BuildWithHassoo</a></p>
+    <a class="follow" href="https://x.com/BuildWithHassoo" target="_blank" rel="noopener noreferrer">Follow @BuildWithHassoo for more free tools</a>
+    <p class="more"><a href="../">More free tools</a></p>
     <p>Independent page. Not affiliated with Spotify.</p>
   </footer>
 </body>
