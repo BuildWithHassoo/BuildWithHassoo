@@ -12,21 +12,22 @@
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif; color: var(--text); line-height: 1.55; min-height: 100vh;
       background: radial-gradient(700px 420px at 15% -80px, rgba(221,42,123,.38), transparent 70%), radial-gradient(700px 480px at 100% 0, rgba(129,52,175,.5), transparent 70%), radial-gradient(600px 400px at 50% 100%, rgba(245,133,41,.18), transparent 70%), var(--bg); }
     [hidden] { display: none !important; }
-    .wrap { max-width: 560px; margin: 0 auto; padding: 44px 18px 40px; }
+    .wrap { max-width: 560px; margin: 0 auto; padding: 26px 18px 40px; }
     .tag { display: inline-block; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
     h1 { font-size: clamp(2.3rem, 11vw, 3.4rem); line-height: 1.04; letter-spacing: -.04em; margin: 18px 0 12px; font-weight: 800; }
     h1 span { background: linear-gradient(90deg, #f58529, #dd2a7b 45%, #8134af 80%, #515bd4); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .sub { color: var(--muted); font-size: 1.12rem; margin-bottom: 24px; }
-    .profiles { display: grid; gap: 10px; margin-bottom: 22px; }
-    .pcard { display: flex; align-items: center; gap: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 11px 14px 11px 11px; color: var(--text); text-decoration: none; transition: border-color .15s ease; }
-    .pcard:hover { border-color: rgba(255,255,255,.35); }
-    .pcard:focus-visible { outline: 3px solid #9db8ff; outline-offset: 2px; }
-    .pcard img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); flex: 0 0 auto; }
-    .pcard .who { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; flex: 1; }
-    .pcard .who strong { font-weight: 800; }
-    .pcard .who span { color: var(--muted); font-size: .84rem; overflow-wrap: anywhere; }
-    .pcard em { font-style: normal; font-weight: 800; font-size: .85rem; background: #fff; color: #12071f; border-radius: 999px; padding: 8px 16px; flex: 0 0 auto; }
-    .pcard em.tg { background: #29a9eb; color: #031926; }
+    .profiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 28px; }
+    .ptile { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 18px 10px 14px; color: var(--text); text-decoration: none; backdrop-filter: blur(6px); transition: border-color .15s ease, transform .1s ease; }
+    .ptile:hover { border-color: rgba(255,255,255,.38); }
+    .ptile:active { transform: scale(.98); }
+    .ptile:focus-visible { outline: 3px solid #9db8ff; outline-offset: 2px; }
+    .ring { display: grid; place-items: center; width: 74px; height: 74px; border-radius: 50%; background: linear-gradient(135deg, #f58529, #dd2a7b 55%, #8134af); margin-bottom: 8px; }
+    .ring img { width: 66px; height: 66px; border-radius: 50%; object-fit: cover; border: 3px solid var(--bg); background: var(--bg); }
+    .ptile strong { font-size: 1.05rem; font-weight: 800; }
+    .ptile .where { color: var(--muted); font-size: .76rem; overflow-wrap: anywhere; line-height: 1.3; min-height: 2em; }
+    .ptile em { font-style: normal; font-weight: 800; font-size: .85rem; background: #fff; color: #12071f; border-radius: 999px; padding: 9px 14px; margin-top: 10px; }
+    .ptile em.tg { background: #29a9eb; color: #031926; }
     .feats { list-style: none; padding: 0; display: grid; gap: 10px; margin-bottom: 24px; }
     .feats li { display: flex; align-items: center; gap: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 13px 15px; backdrop-filter: blur(6px); }
     .ic { width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg, #f58529, #dd2a7b 55%, #8134af); display: grid; place-items: center; font-size: 1.1rem; flex: 0 0 auto; }
@@ -54,24 +55,26 @@
 </head>
 <body>
   <div class="wrap">
+    <nav class="profiles" aria-label="Follow me">
+      <a class="ptile" href="https://x.com/BuildWithHassoo" target="_blank" rel="noopener noreferrer" aria-label="Follow Hassoo on X">
+        <span class="ring"><img src="pfp.jpg" width="64" height="64" alt="Hassoo profile photo"></span>
+        <strong>Hassoo</strong>
+        <span class="where">@BuildWithHassoo on X</span>
+        <em>Follow on X</em>
+      </a>
+      <a class="ptile" href="https://t.me/BuildWithHassoo" target="_blank" rel="noopener noreferrer" aria-label="Join Hassoo on Telegram">
+        <span class="ring"><img src="pfp.jpg" width="64" height="64" alt="Hassoo profile photo"></span>
+        <strong>Hassoo</strong>
+        <span class="where">BuildWithHassoo on Telegram</span>
+        <em class="tg">Join on Telegram</em>
+      </a>
+    </nav>
+
     <header>
       <span class="tag">Free &middot; Copy and paste</span>
       <h1>Free <span>Instagram</span> Growth Pack</h1>
       <p class="sub">Captions, bios, Reels hooks and content plans. Ready to copy.</p>
     </header>
-
-    <nav class="profiles" aria-label="Find me">
-      <a class="pcard" href="https://x.com/BuildWithHassoo" target="_blank" rel="noopener noreferrer">
-        <img src="pfp.jpg" width="46" height="46" alt="BuildWithHassoo profile photo on X">
-        <div class="who"><strong>Hassoo</strong><span>@BuildWithHassoo on X</span></div>
-        <em>Follow</em>
-      </a>
-      <a class="pcard" href="https://t.me/BuildWithHassoo" target="_blank" rel="noopener noreferrer">
-        <img src="pfp.jpg" width="46" height="46" alt="BuildWithHassoo profile photo on Telegram">
-        <div class="who"><strong>BuildWithHassoo</strong><span>Telegram channel</span></div>
-        <em class="tg">Join</em>
-      </a>
-    </nav>
 
     <main>
       <section id="gate" aria-label="Unlock the pack">
